@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hidden Hikes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!--Header-->
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="site-title">Hidden Hikes</h1>
+      <p class="site-tag">Locate local hiking areas near you</p>
+    </div>
+  </header>
+
+  <!--Main layout-->
+  <main class="main">
+
+    <!-- Sidebar controls -->
+    <aside class="sidebar">
+
+      <!-- Status messages -->
+      <p id="loading" class="loading-msg"></p>
+      <p id="error"   class="error-msg"></p>
+
+      <!-- Search by name -->
+      <div class="control-group">
+        <label for="search-input">Search by name</label>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="e.g. Yellowstone…"
+          class="sidebar-input"
+        />
+      </div>
+
+      <!-- difficulty filter -->
+      <div class="control-group">
+        <label for="filter-difficulty">Difficulty</label>
+        <select id="filter-difficulty" class="sidebar-select">
+          <option value="">All Difficulties</option>
+          <option value="Easy">Easy</option>
+          <option value="Moderate">Moderate</option>
+          <option value="Hard">Hard</option>
+        </select>
+      </div>
+
+      <!-- state filter -->
+      <div class="control-group">
+        <label for="filter-state">Filter by State</label>
+        <select id="filter-state" class="sidebar-select">
+          <option value="">All States</option>
+          <!-- populated by JS -->
+        </select>
+      </div>
+
+      <!-- sort -->
+      <div class="control-group">
+        <label for="sort-select">Sort</label>
+        <select id="sort-select" class="sidebar-select">
+          <option value="">Default</option>
+          <option value="az">Name A-Z</option>
+          <option value="za">Name Z-A</option>
+        </select>
+      </div>
+
+    </aside>
+
+    <!-- Trail cards -->
+    <section class="content-area">
+      <div id="trail-list" class="trail-grid">
+        <!-- cards injected by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!--Footer that tags the website-->
+  <footer class="site-footer">
+    <p>© 2026 Christina LaCombe · Trail data from
+      <a href="https://www.nps.gov" target="_blank" rel="noopener">National Park Service</a>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

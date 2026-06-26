@@ -1,0 +1,233 @@
+/*I learned with my internship that :root sets elements so they can be used
+globally and you dont have to repeat the specific tag over and over*/
+:root {
+    --color-primary:   #403f34;
+    --color-accent:    #5c3d2d;
+    --card-bg:         #BDAE8F;
+    --sidebar-bg:      #f5f0e8;
+    --button-color:    #5f6d6c;
+    --radius:          10px;
+    --shadow:          0 2px 8px rgba(0,0,0,0.12);
+    --font-body:       'Cooper Black', serif;
+    --font-ui:         sans-serif;
+}
+
+/*Reset / base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-ui);
+    background: #eae6dc;
+    color: #2b2b2b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-header {
+    background-color: var(--color-primary);
+    color: #fff;
+    padding: 1.25rem 2rem;
+}
+
+.header-inner { font-family: var(--font-ui); }
+
+.site-title {
+    font-family: var(--font-body);
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.site-tag {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    margin-top: 0.25rem;
+}
+
+.main {
+    display: flex;
+    flex: 1;
+    gap: 0;
+    align-items: flex-start;
+}
+
+
+.sidebar {
+    width: 260px;
+    min-width: 220px;
+    background: var(--sidebar-bg);
+    border-right: 3px solid var(--color-accent);
+    padding: 1.5rem 1rem;
+    position: sticky;
+    top: 0;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.control-group label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+}
+
+.sidebar-input,
+.sidebar-select {
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    border: 2px solid #c5b89a;
+    border-radius: var(--radius);
+    background: #fff;
+    font-size: 0.9rem;
+    color: #2b2b2b;
+    transition: border-color 0.2s;
+}
+
+.sidebar-input:focus,
+.sidebar-select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.content-area {
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.trail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--color-accent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+.card-source {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7a6040;
+    opacity: 0.75;
+}
+
+.card-title {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--color-primary);
+    line-height: 1.3;
+}
+
+.card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.badge--easy     { background: #c8eac8; color: #2a6b2a; }
+.badge--moderate { background: #fde8b0; color: #7a5200; }
+.badge--hard     { background: #fac8c8; color: #7a1c1c; }
+
+.card-location {
+    font-size: 0.85rem;
+    color: #4a3b25;
+}
+
+.card-link {
+    font-size: 0.8rem;
+    color: var(--button-color);
+    text-decoration: none;
+    align-self: flex-start;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+}
+
+.card-link:hover {
+    border-color: var(--button-color);
+}
+
+.loading-msg {
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+}
+
+.error-msg {
+    font-size: 0.85rem;
+    color: #b30000;
+    font-weight: 600;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 2rem;
+}
+
+.site-footer {
+    background: var(--color-primary);
+    color: #ccc;
+    text-align: center;
+    padding: 0.9rem 1rem;
+    font-size: 0.8rem;
+}
+
+.site-footer a {
+    color: #d4c4a8;
+    text-decoration: none;
+}
+
+.site-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+    .main { flex-direction: column; }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 3px solid var(--color-accent);
+    }
+
+    .trail-grid {
+        grid-template-columns: 1fr;
+    }
+}
